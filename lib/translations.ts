@@ -1,3 +1,4 @@
+import {pyqTelugu} from "./pyq-telugu";
 import {additionalTelugu} from "./translations-extra";
 import {freeCourseTelugu} from "./free-course-telugu";
 export type SiteLanguageCode="en"|"te";
@@ -11,7 +12,7 @@ export const teluguText:Record<string,string>={
  "Something went wrong":"ఏదో సమస్య ఏర్పడింది","Please try again.":"దయచేసి మళ్లీ ప్రయత్నించండి.","Try again":"మళ్లీ ప్రయత్నించండి","Page unavailable":"ఈ పేజీ అందుబాటులో లేదు","Return home":"ముఖ్య పేజీకి వెళ్లండి","Loading page":"పేజీని తెస్తున్నాం","Loading your next page…":"తదుపరి పేజీని తెస్తున్నాం…","Skip to content":"ప్రధాన విషయానికి వెళ్లండి","Main navigation":"ప్రధాన నావిగేషన్","Student workspace":"విద్యార్థి అధ్యయన స్థలం","Student navigation":"విద్యార్థి నావిగేషన్","Footer learning":"అభ్యాస లింకులు","Footer about":"మా గురించి లింకులు","Footer account":"ఖాతా లింకులు","UPSC Radio. All rights reserved.":"UPSC Radio. అన్ని హక్కులు రక్షించబడ్డాయి.","min":"నిమి.","minutes":"నిమిషాలు","minutes.":"నిమిషాలు.","questions":"ప్రశ్నలు","question":"ప్రశ్న","lessons":"పాఠాలు","section":"విభాగం","sections":"విభాగాలు","of":"లో","lessons complete":"పాఠాలు పూర్తయ్యాయి","MIN READ":"నిమిషాల పఠనం","View material":"సామగ్రిని చూడండి","Download PDF":"PDF డౌన్‌లోడ్ చేసుకోండి","Download":"డౌన్‌లోడ్","Read more ↗":"మరింత చదవండి ↗"
 };
 const normal=(text:string)=>text.replace(/\s+/g," ").replace(/[’‘]/g,"'").replace(/…/g,"...").trim();
-const dictionary=():Record<string,string>=>Object.assign(Object.create(null),Object.fromEntries(Object.entries({...teluguText,...additionalTelugu,...freeCourseTelugu}).map(([key,value])=>[normal(key),value])));
+const dictionary=():Record<string,string>=>Object.assign(Object.create(null),Object.fromEntries(Object.entries({...teluguText,...additionalTelugu,...freeCourseTelugu,...pyqTelugu}).map(([key,value])=>[normal(key),value])));
 let normalized:Record<string,string>|undefined;
 export function translateText(text:string,language:SiteLanguageCode):string{
  if(language!=="te"||!/[a-zA-Z]/.test(text))return text;
