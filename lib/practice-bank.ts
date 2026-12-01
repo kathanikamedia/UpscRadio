@@ -1,11 +1,12 @@
 import {execute} from "./db";
 import {isAdminViewer} from "./auth";
-import {mockPaper,mockEntitled} from "./mock-papers";
+import {mockStatus,mockEntitled} from "./mock-papers";
 export const practiceBooks=["economy-1","economy-2","economy-3","economy-4","environment-1","environment-2","environment-3","current-affairs-english"];
-export async function knownPracticeBook(book:string){return practiceBooks.includes(book)||Boolean((await mockPaper(book))?.status==="published");}
+export async function knownPracticeBook(book:string){return practiceBooks.includes(book)||(await mockStatus(book))==="published";}
 export async function canDownloadMock(userId:string,book:string){
- const paper=await mockPaper(book);
- if(!practiceBooks.includes(book)&&(!paper||paper.status!=="published"))return false;
+ // Only the status is needed here; loading the full question bank made every test page slower.
+ const status=await mockStatus(book),paper=status?{status}:null;
+ if(!practiceBooks.includes(book)&&status!=="published")return false;
  if(await isAdminViewer(userId))return true;
  if(paper&&await mockEntitled(userId,book))return true;
  if(!paper){
