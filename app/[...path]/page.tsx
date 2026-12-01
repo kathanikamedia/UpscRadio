@@ -35,7 +35,8 @@ export default async function PublicPage({params,searchParams}:Props) {
   if(root==="account" && path[1]==="reset") return <Localized>{<section className="wrap section"><h1>Password recovery</h1><p>Choose “Forgot password” on the sign-in form.</p><Link href="/account/login/">Open sign-in</Link></section>}</Localized>;
   if(root==="explore" && path.length===2) {
     const section=path[1];
-    const titles:Record<string,string>={about:"About UPSC RADIO",privacy:"Privacy",faculty:"Faculty",results:"Results and achievements",media:"Media and recognition",videos:"Watch UPSC RADIO"};
+    // Faculty, results and media pages are hidden until real entries exist (owner, 2026-12-01).
+    const titles:Record<string,string>={about:"About UPSC RADIO",privacy:"Privacy",videos:"Watch UPSC RADIO"};
     if(!titles[section]) notFound();
     const settings=(await contents("settings",false))[0]?.extra || {};
     const profileKinds:Record<string,string>={faculty:"Faculty",results:"Result",media:"Recognition"};
