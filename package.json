@@ -13,7 +13,8 @@
     "copy:catalogue": "tsx scripts/copy-catalogue.ts",
     "migrate": "tsx scripts/migrate.ts",
     "seed:catalogue": "tsx scripts/seed-catalogue.ts",
-    "check:storage": "tsx scripts/check-storage.ts"
+    "check:storage": "tsx scripts/check-storage.ts",
+    "seed:pyq": "tsx scripts/seed-pyq.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1171.0",

@@ -23,8 +23,8 @@ function connection() {
   const { bucket, ...config } = storageConfig();
   return { bucket, client: new S3Client({ ...config, region: "auto", forcePathStyle: true, maxAttempts: 2 }) };
 }
-export async function uploadStudyPdf(key:string,body:Uint8Array){
- if(!validStudyMaterialKey(key)||!body.length||body.length>4_000_000||Buffer.from(body.subarray(0,5)).toString()!=="%PDF-")throw Error("Upload a valid PDF under 4 MB.");
+export async function uploadStudyPdf(key:string,body:Uint8Array,maxBytes=4_000_000){
+ if(!validStudyMaterialKey(key)||!body.length||body.length>maxBytes||Buffer.from(body.subarray(0,5)).toString()!=="%PDF-")throw Error(`Upload a valid PDF under ${Math.round(maxBytes/1_000_000)} MB.`);
  const {bucket,client}=connection();
  try{await client.send(new PutObjectCommand({Bucket:bucket,Key:key,Body:body,ContentType:"application/pdf"}),{abortSignal:AbortSignal.timeout(30000)});}finally{client.destroy();}
 }
