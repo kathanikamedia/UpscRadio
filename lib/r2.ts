@@ -1,4 +1,4 @@
-import { GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { GetObjectCommand, HeadObjectCommand, PutBucketCorsCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 export class StorageConfigurationError extends Error {
@@ -48,5 +48,36 @@ export async function studyMaterialDownload(key: string,filename?:string) {
       ResponseContentType: "application/pdf",
       ResponseContentDisposition: `attachment; filename="${filename||key.split("/").at(-1)}"`,
     }), { expiresIn: 60 });
+  } finally { client.destroy(); }
+}
+
+// Large PDFs go from the admin's browser straight to R2, because Vercel limits request bodies to about 4.5 MB.
+// The signed URL fixes the content type and exact byte size, and expires after 10 minutes.
+export const MAX_TEST_PDF_BYTES = 20_000_000;
+export async function studyPdfUploadUrl(key: string, bytes: number) {
+  if (!validStudyMaterialKey(key) || !Number.isSafeInteger(bytes) || bytes < 5 || bytes > MAX_TEST_PDF_BYTES) throw Error(`Choose a PDF under ${MAX_TEST_PDF_BYTES / 1_000_000} MB.`);
+  const { bucket, client } = connection();
+  try {
+    return await getSignedUrl(client, new PutObjectCommand({ Bucket: bucket, Key: key, ContentType: "application/pdf", ContentLength: bytes }), { expiresIn: 600 });
+  } finally { client.destroy(); }
+}
+
+export async function readStudyPdf(key: string, maxBytes = MAX_TEST_PDF_BYTES) {
+  if (!validStudyMaterialKey(key)) throw Error("Invalid study-material object key.");
+  const { bucket, client } = connection();
+  try {
+    const object = await client.send(new GetObjectCommand({ Bucket: bucket, Key: key }), { abortSignal: AbortSignal.timeout(30000) });
+    if (!object.Body || Number(object.ContentLength || 0) > maxBytes) throw Error(`The PDF must be under ${Math.round(maxBytes / 1_000_000)} MB.`);
+    const bytes = await object.Body.transformToByteArray();
+    if (bytes.length > maxBytes || Buffer.from(bytes.subarray(0, 5)).toString() !== "%PDF-") throw Error("The uploaded file is not a valid PDF.");
+    return bytes;
+  } finally { client.destroy(); }
+}
+
+// One-time bucket setup so the staff upload form can PUT PDFs directly (run scripts/setup-r2-cors.ts).
+export async function allowBrowserUploads(origins: string[]) {
+  const { bucket, client } = connection();
+  try {
+    await client.send(new PutBucketCorsCommand({ Bucket: bucket, CORSConfiguration: { CORSRules: [{ AllowedOrigins: origins, AllowedMethods: ["PUT"], AllowedHeaders: ["content-type"], MaxAgeSeconds: 3600 }] } }));
   } finally { client.destroy(); }
 }

@@ -14,9 +14,11 @@
     "migrate": "tsx scripts/migrate.ts",
     "seed:catalogue": "tsx scripts/seed-catalogue.ts",
     "check:storage": "tsx scripts/check-storage.ts",
-    "seed:pyq": "tsx scripts/seed-pyq.ts"
+    "seed:pyq": "tsx scripts/seed-pyq.ts",
+    "setup:r2-cors": "tsx scripts/setup-r2-cors.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@aws-sdk/client-s3": "^3.1171.0",
     "@aws-sdk/s3-request-presigner": "^3.1171.0",
     "@clerk/nextjs": "^7.10.2",

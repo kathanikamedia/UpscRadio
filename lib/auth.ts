@@ -24,3 +24,12 @@ export const requireAdmin = cache(async function requireAdmin() {
   if (staff.role !== "admin") throw new Error("Administrator access required.");
   return staff;
 });
+// Admins may open every test, PDF and paid item without buying it (owner's request, 2026-12-01).
+// Only the "admin" role qualifies; counsellors and faculty still need a purchase.
+export const isAdminViewer = cache(async function isAdminViewer(userId: string | null | undefined) {
+  if (!userId || !clerkConfigured) return false;
+  try {
+    const user = await currentUser();
+    return user?.id === userId && user.publicMetadata.role === "admin";
+  } catch { return false; }
+});

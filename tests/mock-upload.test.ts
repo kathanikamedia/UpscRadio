@@ -61,3 +61,21 @@ test("publishing cannot bypass the full UPSC paper requirements",async()=>{
  const questions=parseMockText(sample,2).questions;const book=await stageMock("admin","bad-csat",{title:"CSAT pattern",summary:"A test requiring the full CSAT format.",body:"",exam:"UPSC",language:"English",price:0,minutes:120,expected:2,mode:"upsc-csat"},"study-materials/upsc/tests/csat.pdf",questions);
  await assert.rejects(()=>publishMock("admin",book,questions),/80 questions/);assert.equal((await mockPaper(book))?.published,false);
 });
+test("a scanned paper can publish with figure questions removed, as a purchasable PYQ",async()=>{
+ const questions=parseMockText(sample,2).questions;const book=await stageMock("admin","pyq-upload",{title:"Group 1 2023",summary:"An uploaded previous-year paper.",body:"",exam:"APPSC",language:"English",price:9900,minutes:150,expected:3,paperType:"pyq",year:"2023",purchase:true},"study-materials/appsc/tests/pyq.pdf",questions);
+ await assert.rejects(()=>publishMock("admin",book,[...questions,...questions,...questions]),/question count/);
+ await publishMock("admin",book,questions);
+ const row=(await execute({sql:"SELECT c.extra,m.metadata FROM content c JOIN mock_papers m ON m.content_id=c.id WHERE m.book=?",args:[book]})).rows[0];const extra=JSON.parse(String(row.extra));
+ assert.equal(extra.question_count,2);assert.equal(extra.purchase_enabled,true);assert.equal(extra.type,"Previous year paper");assert.equal(extra.year,"2023");assert.equal(JSON.parse(String(row.metadata)).expected,2);
+});
+test("scanned-paper reading reports a clear message when no API key is set",async()=>{
+ const saved=process.env.ANTHROPIC_API_KEY;delete process.env.ANTHROPIC_API_KEY;
+ const {aiExtractionConfigured,extractQuestionRange}=await import("../lib/mock-pdf-ai");
+ assert.equal(aiExtractionConfigured(),false);await assert.rejects(()=>extractQuestionRange(new Uint8Array(),1,20,"English"),/ANTHROPIC_API_KEY/);
+ if(saved)process.env.ANTHROPIC_API_KEY=saved;
+});
+test("direct PDF upload links reject oversized files before contacting storage",async()=>{
+ const {studyPdfUploadUrl}=await import("../lib/r2");
+ await assert.rejects(()=>studyPdfUploadUrl("study-materials/appsc/tests/x.pdf",30_000_000),/under 20 MB/);
+ await assert.rejects(()=>studyPdfUploadUrl("../x.pdf",1000),/under 20 MB/);
+});
