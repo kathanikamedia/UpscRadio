@@ -30,7 +30,7 @@ async function uploadPdf(form:FormData){
 export function MaterialUploadForm({item}:{item?:Content}){
  const router=useRouter(),[pending,setPending]=useState(false),[message,setMessage]=useState(""),[failed,setFailed]=useState(false);
  return <Localized>{<form className="mock-upload-form" onSubmit={async event=>{event.preventDefault();const element=event.currentTarget,data=new FormData(element);setMessage("");setFailed(false);setPending(true);
-  try{await uploadPdf(data);const result=await send(data);setMessage(item?"Changes saved.":"Material saved. You can find it in the list above.");if(!item){element.reset();router.replace(`/staff/materials/?saved=${result.slug}`);}router.refresh();}
+  try{await uploadPdf(data);const result=await send(data);if(item){setMessage("Changes saved.");router.refresh();}else{element.reset();router.replace(`/staff/materials/?saved=${result.slug}`);}}
   catch(error){setFailed(true);setMessage(error instanceof Error?error.message:"Upload failed. Try again.");}finally{setPending(false);}}}>
   <p className="eyebrow">{item?"EDIT STUDY MATERIAL":"NEW STUDY MATERIAL"}</p><h2>{item?item.title:"Upload a study material"}</h2><p>Fields marked <span style={{color:"#d92d20"}}>*</span> are required. Buyers download the PDF from the material’s page.</p>
   <input type="hidden" name="id" value={item?.id||0}/><input type="hidden" name="course_slug" value={String(item?.extra.course_slug||"")}/>

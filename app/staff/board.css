@@ -1,0 +1,36 @@
+/* Staff card board (Study materials, Mock tests). Compact cards, pill tags, clear buttons. */
+.board{margin-top:22px}
+.board-toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.board-search{flex:1 1 280px;max-width:420px;display:flex;align-items:center;gap:8px;background:white;border:1px solid #e6dbe5;border-radius:10px;padding:0 12px;color:#8a7081;transition:border-color .15s,box-shadow .15s}
+.board-search:focus-within{border-color:var(--radio-purple);box-shadow:0 0 0 3px #f1e4ee}
+.board-search input{border:0;outline:0;background:none;padding:11px 0;width:100%;font:inherit;font-size:.82rem;color:var(--ink)}
+.board-filters{display:inline-flex;background:#f4eef3;border-radius:10px;padding:3px;gap:2px}
+.board-filters button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;border-radius:8px;padding:8px 12px;font:inherit;font-size:.76rem;font-weight:650;color:#6f566a;cursor:pointer;transition:background .15s,color .15s}
+.board-filters button:hover{color:var(--radio-purple)}
+.board-filters button.active{background:white;color:var(--radio-purple);box-shadow:0 1px 2px #3d10531a}
+.board-filters button span{font-size:.68rem;background:#eadde7;border-radius:999px;padding:1px 7px;font-weight:700}
+.board-filters button.active span{background:#f3e3ee}
+.board-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.board-card{display:flex;flex-direction:column;background:white;border:1px solid #ece3ea;border-radius:14px;padding:16px;transition:box-shadow .18s,transform .18s,border-color .18s}
+.board-card:hover{box-shadow:0 8px 22px #3d10530f;border-color:#e0d0dc;transform:translateY(-1px)}
+.board-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pill{font-size:.66rem;font-weight:650;line-height:1;padding:5px 8px;border-radius:6px;background:#f2edf6;color:#5d4a73}
+.pill-live{background:#e6f5ec;color:#21693f}.pill-draft{background:#fbeaf1;color:#9a3366}
+.board-card h3{font-size:.95rem;line-height:1.35;margin:0 0 6px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.board-card>p{font-size:.74rem;line-height:1.6;color:var(--muted);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.board-meta{display:flex;align-items:center;gap:10px;font-size:.72rem;color:#7d6073;margin-bottom:12px}.board-meta strong{font-size:.85rem;color:var(--ink)}
+.board-note{display:block;font-size:.68rem;color:#8a7081;background:#faf6f9;border-radius:8px;padding:7px 9px;margin-bottom:12px;line-height:1.5}
+.board-actions{display:flex;align-items:center;gap:6px;border-top:1px solid #f1eaef;padding-top:12px;flex-wrap:wrap}
+.board-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 10px;border:1px solid #e6dbe5;border-radius:8px;background:white;color:#4b3346;font:inherit;font-size:.72rem;font-weight:650;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.board-btn:hover{background:#f8f2f6;border-color:#d8c3d3;color:var(--radio-purple)}
+.board-btn:focus-visible{outline:2px solid var(--radio-purple);outline-offset:2px}
+.board-btn.primary{background:var(--radio-purple);border-color:var(--radio-purple);color:white}.board-btn.primary:hover{filter:brightness(1.12);color:white}
+.board-actions form{margin:0 0 0 auto}
+.board-btn.danger{width:32px;padding:0;color:#b42318}.board-btn.danger:hover{background:#fef3f2;border-color:#f4c7c2;color:#b42318}
+.board-empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1px dashed #dcc4d4;border-radius:14px;background:white;padding:40px 16px;color:#8a7081}.board-empty strong{color:var(--ink);font-size:.95rem}.board-empty span{font-size:.78rem}
+.staff-panel{margin:22px 0 8px}
+.staff-panel-close{display:flex;justify-content:center;margin-top:12px}
+@media(max-width:560px){.board-search{max-width:none}.board-filters{width:100%}.board-filters button{flex:1;justify-content:center;padding:8px 6px}}
+.mock-pending-drafts form,.staff-card-actions form{margin:0}
+.table-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.table-actions form{display:inline-flex;margin:0}
+.coupon-table td,.coupon-table th{vertical-align:middle}

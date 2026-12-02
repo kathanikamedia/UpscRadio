@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { BookOpen, FileText, Newspaper, LayoutDashboard, MessageSquare, Settings, Tag } from "lucide-react";
+import "./board.css";
 
 export default async function StaffLayout({ children }: { children: React.ReactNode }) {
   const staff = await requireStaff();
