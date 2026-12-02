@@ -11,7 +11,7 @@ import { socials } from "@/lib/socials";
 import { HomeCommunity } from "@/components/home-community";
 import { CommunityStats } from "@/components/community-stats";
 import { reportedCommunity } from "@/lib/community-counts";
-import { ClipboardCheck, LibraryBig, Files, ChevronDown, ArrowUpRight, Check, Headphones, Target } from "lucide-react";
+import { ClipboardCheck, Newspaper, Files, ChevronDown, ArrowUpRight, Check, Headphones, Target } from "lucide-react";
 import { ConversionBanner } from "@/components/conversion-banner";
 import { HomeDiscover } from "@/components/home-discover";
 import { HomeWatch } from "@/components/home-watch";
@@ -36,12 +36,12 @@ export default function Home() {
     <HomeWatch />
     <div className="wrap learning-section-heading"><div><p className="eyebrow">YOUR PREPARATION, CONNECTED</p><h2>Less searching. More learning.</h2></div><p>The essentials for your next step,<br/>together in one place.</p></div>
     <div className="wrap home-feature-grid">
-      {[["Mock Test","Browse UPSC practice tests and registration availability.","/test-series/","Browse mock tests"],["Study Materials","Find textbooks and published preparation resources.","/resources/","Browse study materials"],["Previous Year Papers","Official UPSC Prelims and Mains papers by year.","https://www.upsc.gov.in/examinations/previous-question-papers","Open UPSC archive"]].map(([title,text,href,label]) => <section className="card home-feature" id={title==="Previous Year Papers"?"previous-year-papers":undefined} key={title}><span className="feature-icon">{title==="Mock Test"?<ClipboardCheck/>:title==="Study Materials"?<LibraryBig/>:<Files/>}</span><h2>{title}</h2>{title==="Previous Year Papers"?<Suspense fallback={<p className="feed-loading" role="status">Loading official papers…</p>}><HomePapers/></Suspense>:<p>{text}</p>}<Link className="button" href={href} target={href.startsWith("https://") ? "_blank" : undefined} rel={href.startsWith("https://") ? "noopener noreferrer" : undefined}>{label} ↗</Link></section>)}
+      {[["Mock Test","Browse UPSC practice tests and registration availability.","/test-series/","Browse mock tests"],["Previous Year Papers","Official UPSC Prelims and Mains papers by year.","https://www.upsc.gov.in/examinations/previous-question-papers","Open UPSC archive"],["Blog","Subject-wise articles and current affairs for UPSC, APPSC and TSPSC.","/blog/","Read the blog"]].map(([title,text,href,label]) => <section className="card home-feature" id={title==="Previous Year Papers"?"previous-year-papers":undefined} key={title}><span className="feature-icon">{title==="Mock Test"?<ClipboardCheck/>:title==="Blog"?<Newspaper/>:<Files/>}</span><h2>{title}</h2>{title==="Previous Year Papers"?<Suspense fallback={<p className="feed-loading" role="status">Loading official papers…</p>}><HomePapers/></Suspense>:<p>{text}</p>}<Link className="button" href={href} target={href.startsWith("https://") ? "_blank" : undefined} rel={href.startsWith("https://") ? "noopener noreferrer" : undefined}>{label}{href.startsWith("https://")?" ↗":""}</Link></section>)}
     </div>
     <HomeResources />
     <Suspense fallback={null}><HomeStories/></Suspense>
     <HomeDiscover />
-    <div className="wrap home-conversion"><ConversionBanner title="You’ve put in the hours. Now test your progress." text="Take a mock test or pick up a study material for your next step."/></div>
+    <div className="wrap home-conversion"><ConversionBanner title="You’ve put in the hours. Now test your progress." text="Take a mock test and see where you stand."/></div>
     <section className="wrap social-section" aria-labelledby="social-title">
       <div><p className="eyebrow">UPSC RADIO PODCAST</p><h2 id="social-title">Follow the conversation.</h2></div>
       <div className="social-links">
@@ -53,16 +53,16 @@ export default function Home() {
         <div className="faq-intro">
           <p className="eyebrow">FAQ</p>
           <h2 id="faq-heading">Questions,<br/>answered.</h2>
-          <p>A little clarity for your next step. Find answers about courses, mock tests and study resources.</p>
+          <p>A little clarity for your next step. Find answers about mock tests and your account.</p>
           <Link className="faq-contact" href="/admissions/">Still need help? Get in touch <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="faq-list">
-          <details name="learning-faq"><summary>How do I access my courses?<ChevronDown aria-hidden="true"/></summary><p>Sign in and open your student dashboard. When your enrolment is active, you can access your courses from My learning.</p></details>
-          <details name="learning-faq"><summary>Where can I find mock tests?<ChevronDown aria-hidden="true"/></summary><p>Explore the <Link href="/test-series/">Mock Test section</Link> for the introductory free mock and upcoming test series. Each test shows its current availability before you register.</p></details>
-          <details name="learning-faq"><summary>Where are the study materials?<ChevronDown aria-hidden="true"/></summary><p>Visit <Link href="/resources/">Study Materials</Link> to browse published resources by subject and exam. Available materials include download links or links to the original source.</p></details>
+          <details name="learning-faq"><summary>How do I open a test I bought?<ChevronDown aria-hidden="true"/></summary><p>Sign in and open your student dashboard. Every test you bought is listed there, with its PDF.</p></details>
+          <details name="learning-faq"><summary>Where can I find mock tests?<ChevronDown aria-hidden="true"/></summary><p>Explore the <Link href="/test-series/">Mock Test section</Link> for the free introductory mock, previous year papers and practice tests. Each test shows its current availability before you register.</p></details>
+          
           <details name="learning-faq"><summary>How do I find previous year papers?<ChevronDown aria-hidden="true"/></summary><p>The Previous Year Papers section on this page links to official UPSC papers. You can also <a href="https://www.upsc.gov.in/examinations/previous-question-papers" target="_blank" rel="noopener noreferrer">browse the UPSC archive ↗</a>.</p></details>
-          <details name="learning-faq"><summary>Do I need an account for the cart and wishlist?<ChevronDown aria-hidden="true"/></summary><p>Yes. Sign in to add courses or tests to your cart and save items to your wishlist.</p></details>
-          <details name="learning-faq"><summary>How can I ask about a course or mock test?<ChevronDown aria-hidden="true"/></summary><p><Link href="/admissions/">Send an enquiry</Link> with the course or test you’re interested in, and your preferred contact details.</p></details>
+          <details name="learning-faq"><summary>Do I need an account for the cart and wishlist?<ChevronDown aria-hidden="true"/></summary><p>Yes. Sign in to add mock tests to your cart and save items to your wishlist.</p></details>
+          <details name="learning-faq"><summary>How can I ask about a mock test?<ChevronDown aria-hidden="true"/></summary><p><Link href="/admissions/">Send an enquiry</Link> with the test you’re interested in, and your preferred contact details.</p></details>
         </div>
       </div>
     </section>

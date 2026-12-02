@@ -1,0 +1,50 @@
+/* Site-wide polish (Dec 2026): consistent pills, aligned card footers, clear hover and focus on everything clickable. */
+:where(a,button,summary,select,input[type=checkbox]):focus-visible{outline:2px solid var(--radio-purple);outline-offset:2px}
+.button{transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease}
+.button:hover{box-shadow:0 4px 12px #3d10531f}.button:active{transform:translateY(1px)}
+
+/* Tag pills used on mock test and study material cards */
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.card-tags span{font-size:.68rem;font-weight:650;line-height:1;padding:5px 8px;border-radius:6px;background:#f2edf6;color:#5d4a73}
+.card-tags span:first-child{background:#fbeaf1;color:#8e275f}
+
+/* Filter bars: no empty gap on the right, and space before the cards */
+.resource-filters{margin-bottom:22px}
+.mock-filters{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)!important}
+@media(max-width:560px){.mock-filters{grid-template-columns:1fr 1fr!important}.mock-filters label:first-child{grid-column:1/-1}}
+.catalogue-summary{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);margin:0 0 14px}
+.text-button{background:none;border:0;padding:0;font:inherit;font-weight:650;color:var(--radio-purple);text-decoration:underline;cursor:pointer}
+
+/* Mock test cards: compact, equal height, footer pinned to the bottom */
+.mock-card .mock-icon{display:none}
+.mock-card{transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+@media(hover:hover){.mock-card:hover{border-color:#e0bfd3;box-shadow:0 9px 22px #3d105311;transform:translateY(-2px)}}
+.mock-card h2{font-size:1.08rem}
+
+/* Study material cards */
+.resource-grid .resource-cover{min-height:132px;max-height:180px;overflow:hidden}
+.resource-card>div{padding:18px 20px 20px}
+.resource-card h2{font-size:1.08rem;line-height:1.35;margin:6px 0}
+.resource-card>div>p:not(.eyebrow){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.6}
+.resource-card-footer{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.resource-price{font-size:1.3rem;color:var(--ink)}
+.resource-card-actions{display:flex;align-items:center;gap:8px}
+.resource-card-actions .button{min-height:40px;padding:9px 14px;font-size:.8rem;display:inline-flex;align-items:center;gap:6px}
+.resource-topic-links a{transition:background .15s,border-color .15s,color .15s}
+.resource-topic-links a:hover{border-color:#d9b3c9;background:#fbf3f8}
+.resource-topic-links a[aria-current=page]{background:var(--radio-purple);border-color:var(--radio-purple);color:white}
+
+/* Mock test page: key facts and steps fill the left column */
+.mock-facts{margin-top:26px}
+.mock-facts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mock-fact{display:grid;gap:4px;padding:14px;border:1px solid var(--line);border-radius:12px;background:white}
+.mock-fact svg{color:#b14177}.mock-fact span{font-size:.72rem;color:var(--muted)}.mock-fact strong{font-size:1rem;color:var(--ink)}
+.mock-facts h2{font-size:1.15rem;margin:30px 0 12px}
+.mock-steps-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.mock-steps-list li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:#fbf6f9;border:1px solid #f0e4ec}
+.mock-steps-list svg{color:var(--radio-purple);flex-shrink:0;margin-top:2px}
+.mock-steps-list strong{display:block;font-size:.9rem;color:var(--ink)}.mock-steps-list span{font-size:.8rem;color:var(--muted);line-height:1.6}
+@media(max-width:700px){.mock-facts-grid{grid-template-columns:1fr 1fr}}
+.mock-card-top{width:100%;align-items:flex-start;gap:10px}.mock-card-top .card-tags{margin:0;flex:1}
+.card-tags span.tag-free{background:#e6f5ec;color:#21693f}
+.mock-card-top .wishlist-icon{width:34px;height:34px;min-height:0;margin:-4px -4px 0 0}

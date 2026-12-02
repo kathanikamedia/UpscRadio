@@ -1,4 +1,5 @@
 
+import {MATERIALS_ENABLED} from "@/lib/features";
 import {Localized} from "@/components/localized";
 import {cache,Suspense} from "react";
 import {CourseLibrary,type LibraryCourse} from "./course-library";
@@ -40,5 +41,5 @@ export async function LearningCourses({userId}:{userId:string}){
 export async function PurchasedMaterials({userId}:{userId:string}){
  const rows=(await execute({sql:"SELECT DISTINCT c.id,c.slug,c.title,c.summary FROM payments p JOIN content c ON c.id=p.course_id WHERE p.clerk_id=? AND p.status='Paid' AND c.kind='resource' ORDER BY c.id DESC",args:[userId]})).rows;
  if(!rows.length)return null;
- return <Localized><section className="dashboard-section"><h2>Your purchased materials</h2><div className="course-material-grid">{rows.map(row=><article className="course-material-card" key={Number(row.id)}><FileText size={24}/><h4>{String(row.title)}</h4><p>{String(row.summary)}</p><div className="material-price-actions"><a className="button secondary" href={`/downloads/${row.slug}/`} target="_blank" rel="noopener noreferrer"><Download size={14}/> Download PDF</a><Link className="material-details-link" href={`/resources/${row.slug}/`}>View details ↗</Link></div></article>)}</div></section></Localized>;
+ return <Localized><section className="dashboard-section"><h2>Your purchased materials</h2><div className="course-material-grid">{rows.map(row=><article className="course-material-card" key={Number(row.id)}><FileText size={24}/><h4>{String(row.title)}</h4><p>{String(row.summary)}</p><div className="material-price-actions"><a className="button secondary" href={`/downloads/${row.slug}/`} target="_blank" rel="noopener noreferrer"><Download size={14}/> Download PDF</a>{MATERIALS_ENABLED?<Link className="material-details-link" href={`/resources/${row.slug}/`}>View details ↗</Link>:null}</div></article>)}</div></section></Localized>;
 }

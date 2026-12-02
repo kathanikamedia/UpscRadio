@@ -5,26 +5,14 @@ import {useState} from "react";
 import Link from "next/link";
 import {Upload,CheckCircle2,FileText,ChevronLeft,ChevronRight,Sparkles,Trash2} from "lucide-react";
 import type {ExamQuestion} from "@/lib/exam-model";
+import {postStaffForm,uploadPdfDirect} from "@/lib/pdf-upload-client";
 import type {MockMetadata} from "@/lib/mock-papers";
 import {recommendedPracticeMinutes,type ExamMode} from "@/lib/exam-rules";
 type Draft={book:string;questions:ExamQuestion[];metadata:MockMetadata};
-const SMALL_UPLOAD=4_000_000,MAX_UPLOAD=20_000_000,CHUNK=20;
+const CHUNK=20;
 const blank=(number:number):ExamQuestion=>({number,question:"",options:["","","",""],answer:-1,explanation:""});
-async function send(form:FormData){const response=await fetch("/api/staff/mock-tests/",{method:"POST",body:form});if(!response.headers.get("content-type")?.includes("application/json"))throw Error(response.status===504?"The server took too long. Try again.":"Your session expired. Sign in again before uploading.");const data=await response.json();if(!response.ok)throw Error(data.error||"Could not save this test.");return data;}
-// Sends the PDF straight to storage (no 4 MB limit). Falls back to the old in-form upload for small files.
-async function uploadPdf(form:FormData){
- const file=form.get("pdf");if(!(file instanceof File)||!file.size)throw Error("Choose the test PDF.");
- if(file.size>MAX_UPLOAD)throw Error(`The PDF must be under ${MAX_UPLOAD/1_000_000} MB.`);
- try{
-  const ask=new FormData();ask.set("action","upload-url");ask.set("exam",String(form.get("exam")));ask.set("size",String(file.size));
-  const {key,url}=await send(ask);
-  const put=await fetch(url,{method:"PUT",headers:{"Content-Type":"application/pdf"},body:file});if(!put.ok)throw Error("upload");
-  form.delete("pdf");form.set("storage_key",key);
- }catch(error){
-  if(file.size<=SMALL_UPLOAD)return;// keep the file in the form; the server stores it
-  throw Error(error instanceof Error&&error.message!=="upload"&&error.message!=="Failed to fetch"?error.message:"Large PDFs could not be sent to storage. The R2 bucket needs a one-time CORS setting (npm run setup:r2-cors). PDFs under 4 MB still work.");
- }
-}
+const send=(form:FormData)=>postStaffForm("/api/staff/mock-tests/",form);
+const uploadPdf=(form:FormData)=>uploadPdfDirect("/api/staff/mock-tests/",form,{missing:"Choose the test PDF."});
 const STEPS=["Test details","Upload PDF","Check questions","Publish"];
 export function PdfDrop({required,label="Question paper PDF"}:{required:boolean;label?:string}){
  const [name,setName]=useState(""),[over,setOver]=useState(false);

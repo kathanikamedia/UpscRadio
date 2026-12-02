@@ -1,4 +1,5 @@
 
+import {rupees} from "@/lib/format";
 import {Localized} from "@/components/localized";
 import Link from "next/link";
 import {requireAdmin} from "@/lib/auth";
@@ -24,7 +25,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{edit?:s
  const tests=all.filter(item=>item.category==="Test Series"&&notDeleted(item.extra)),edit=tests.find(t=>t.slug===query.edit),settings=tests.find(t=>t.slug===query.settings);
  const draft=paper?.status==="draft"?{book:paper.book,questions:paper.questions,metadata:paper.metadata}:undefined;
  const showUpload=Boolean(query.new||edit||draft);
- const cards:BoardCard[]=tests.map(item=>{const price=Number(item.extra.price_paise),builtIn=item.slug===FREE_MOCK_SLUG;return {id:String(item.id),title:item.title,summary:item.summary,live:Boolean(item.published),tags:[String(item.extra.exam||""),item.extra.type==="Previous year paper"?"PYQ":"Mock",String(item.extra.language||"")].filter(Boolean),price:price?`₹${price/100}`:"Free",meta:`${Number(item.extra.question_count)||"—"} questions${item.extra.purchase_enabled===false&&price?" · Purchases off":""}`,note:builtIn?"Built-in free starter test. It can be hidden but not deleted.":undefined,
+ const cards:BoardCard[]=tests.map(item=>{const price=Number(item.extra.price_paise),builtIn=item.slug===FREE_MOCK_SLUG;return {id:String(item.id),title:item.title,summary:item.summary,live:Boolean(item.published),tags:[String(item.extra.exam||""),item.extra.type==="Previous year paper"?"PYQ":"Mock",String(item.extra.language||"")].filter(Boolean),price:rupees(price),meta:`${Number(item.extra.question_count)||"—"} questions${item.extra.purchase_enabled===false&&price?" · Purchases off":""}`,note:builtIn?"Built-in free starter test. It can be hidden but not deleted.":undefined,
   actions:[{label:"Edit",href:`/staff/mock-tests/?settings=${item.slug}#settings`,icon:"edit",primary:true},...(builtIn?[]:[{label:"Replace PDF",href:`/staff/mock-tests/?edit=${item.slug}#upload`,icon:"pdf" as const}]),...(item.published?[{label:"View",href:`/test-series/${item.slug}/`,icon:"view" as const}]:[]),...(item.published&&paymentsConfigured&&paymentMode()==="test"&&item.extra.question_bank&&price>0?[{label:"Test checkout",href:`/checkout/${item.slug}/`,icon:"checkout" as const}]:[])],
   remove:builtIn?undefined:{fields:{id:item.id},question:`Delete “${item.title}”? If someone has bought or attempted it, it is only hidden from the website and their access and results stay.`}};});
  return <Localized>{<section className="staff-page"><header className="staff-page-header"><div><p className="eyebrow">TEST MANAGEMENT</p><h1>Mock tests</h1><p>Upload a question paper PDF to create the online test and its PDF download. You check every question before publishing.</p></div>{showUpload?null:<Link className="button" href="/staff/mock-tests/?new=1#upload">+ New mock test</Link>}</header>

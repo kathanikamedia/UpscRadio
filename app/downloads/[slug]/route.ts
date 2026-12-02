@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 async function downloadUser(){if(!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY||!process.env.CLERK_SECRET_KEY)return null;return (await import("@/lib/auth")).identity();}
 export async function GET(request:Request,{params}:{params:Promise<{slug:string}>}) {
  const {slug}=await params,item=await content("resource",slug);
- if(!item)return downloadAccessResponse(request,"/resources/","File unavailable",404);
+ if(!item)return downloadAccessResponse(request,"/student/","File unavailable",404);
  let purchased=false;
  if(requiresPurchase(item.extra)){
   const user=await downloadUser();

@@ -770,3 +770,62 @@ html[lang="te"] h1,html[lang="te"] h2,html[lang="te"] h3,html[lang="te"] .eyebro
   .staff-navigation nav{min-width:0}
 }
 .staff-workspace :is(#manage-items,#coupon-editor){scroll-margin-top:100px}.staff-page-header:has(>a:nth-of-type(2)){flex-wrap:wrap}.staff-page-header:has(>a:nth-of-type(2))>div{flex:1 1 320px}
+
+.staff-navigation nav a[aria-current="page"] {
+  background: #f6eaf3;
+  color: var(--radio-purple);
+  box-shadow: inset 3px 0 #ab3975;
+}
+.staff-shell :is(a,button):focus-visible {
+  outline: 2px solid #81235c;
+  outline-offset: 2px;
+}
+.staff-workspace .staff-content-grid {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr));
+  gap: 16px;
+}
+.staff-content-card > h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.staff-content-card > h2 a:hover { text-decoration: underline; }
+.staff-content-card > small { margin-top: 10px; color: var(--muted); }
+.staff-workspace .staff-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.staff-workspace .staff-card-actions form {
+  margin: 0;
+  padding: 0;
+}
+.staff-workspace .staff-card-actions :is(a,button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 0;
+  padding: 6px 10px;
+  min-height: 40px;
+  box-sizing: border-box;
+  border: 1px solid #e6dbe4;
+  border-radius: 8px;
+  background: white;
+  color: var(--radio-purple);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+}
+.staff-workspace .staff-card-actions a:first-child { background: #f7eff6; }
+.staff-workspace .staff-card-actions .staff-delete { color: #a12721; }
+.staff-workspace .staff-card-actions a:hover { background: #eee1ec; }
+.staff-workspace .staff-card-actions .staff-delete:hover { background: #fff0ef; }
+@media (pointer:coarse) {
+  .staff-workspace .staff-card-actions :is(a,button) { min-height: 44px; }
+}

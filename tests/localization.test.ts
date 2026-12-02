@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import {createElement,Suspense} from "react";
 import {renderToStaticMarkup,renderToPipeableStream} from "react-dom/server";
 import {PassThrough} from "node:stream";
-import {translateText} from "../lib/translations";
+import {translateText,loadTelugu} from "../lib/translations";
 import {localizeTree,Localized} from "../components/localized";
 import {SiteLanguage} from "../components/site-language";
 import {starterLessons} from "../lib/free-course";
+await loadTelugu();
 
 test("Telugu covers the reported catalogue and homepage copy, including every starter lesson",()=>{
  for(const text of ["Shop","Cart","YOUR NEXT CHAPTER","Make room for your ambition.","Continue learning","Explore courses","All status","Not started","In progress","Completed","Search courses…","Featured first","UPSC Preparation Starter","Prelims Practice Programme","GS Foundation","Understand the exam, build a study routine and make your practice count.","Revise core topics and develop a consistent question-practice routine.","View course","Start free course","Add to cart","Add to wishlist",...starterLessons.flatMap(lesson=>[lesson.title,lesson.introduction,...lesson.paragraphs,lesson.task])]){

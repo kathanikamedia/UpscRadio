@@ -1,4 +1,5 @@
 "use server";
+import {MATERIALS_ENABLED} from "@/lib/features";
 import { randomUUID } from "node:crypto";
 import { requireUser } from "@/lib/auth";
 import { execute,rateLimit } from "@/lib/db";
@@ -15,7 +16,7 @@ export async function beginCheckout(_state:string,data:FormData) {
  const slug=String(data.get("slug"));
  const rawKind=String(data.get("kind")||"course");if(!["course","resource"].includes(rawKind))return "Invalid purchase type.";
  const kind=rawKind as ProductKind,id=await requireUser(checkoutHref(kind,slug)),course=await checkoutProduct(kind,slug);
- if(kind==="resource"&&course&&(await materialAccess(id,course)).allowed)redirect(`/resources/${slug}/`);
+ if(kind==="resource"&&course&&(await materialAccess(id,course)).allowed)redirect(MATERIALS_ENABLED?`/resources/${slug}/`:"/student/");
  const test=paymentMode()==="test";
  if(!course||!checkoutReady(course,{configured:paymentsConfigured,testMode:test,moodle:moodleConfigured}))return "This course is awaiting checkout activation.";
  try {

@@ -5,10 +5,11 @@ import { AddToCart } from "@/components/cart";
 import { FREE_MOCK_SLUG } from "@/lib/mock-tests";
 import Link from "next/link";
 import { MaterialCover } from "@/components/material-cover";
+import { MockFacts } from "@/components/mock-facts";
 import { WishlistButton } from "@/components/wishlist-button";
 import { identity } from "@/lib/auth";
 import { execute,type Content } from "@/lib/db";
-import { notFound } from "next/navigation";
+import { notFound,redirect } from "next/navigation";
 import { contents } from "@/lib/db";
 import {Suspense} from "react";
 import {materialAccess} from "@/lib/material-access";
@@ -23,7 +24,7 @@ import {checkoutReady,paymentMode} from "@/lib/payment-policy";
 import {paymentsConfigured} from "@/lib/payments";
 import {moodleConfigured} from "@/lib/moodle";
 import { requiresPurchase } from "@/lib/study-material-drafts";
-import {COURSES_ENABLED} from "@/lib/features";
+import {COURSES_ENABLED,MATERIALS_ENABLED} from "@/lib/features";
 export const dynamic="force-dynamic";
 type Props={params:Promise<{path?:string[]}>;searchParams:Promise<Record<string,string|string[]|undefined>>};
 export async function generateMetadata({params}:Props) { const {path=[]}=await params;return {title:path[1]?.replaceAll("-"," ") || ({"courses":"Courses","test-series":"Mock Test","resources":"Study Materials","books":"Books"}[path[0]]||"UPSC RADIO")}; }
@@ -33,6 +34,7 @@ export default async function PublicPage({params,searchParams}:Props) {
   const root=path[0];
   const kinds:Record<string,string>={courses:"course","test-series":"course",resources:"resource",books:"resource",people:"profile"};
   const kind=kinds[root];
+  if(!MATERIALS_ENABLED&&kind==="resource")redirect("/test-series/");
   if(root==="account" && path[1]==="reset") return <Localized>{<section className="wrap section"><h1>Password recovery</h1><p>Choose “Forgot password” on the sign-in form.</p><Link href="/account/login/">Open sign-in</Link></section>}</Localized>;
   if(root==="explore" && path.length===2) {
     const section=path[1];
@@ -54,7 +56,7 @@ export default async function PublicPage({params,searchParams}:Props) {
     const test=paymentMode()==="test";
     const canBuy=checkoutReady(item,{configured:paymentsConfigured,testMode:test,moodle:moodleConfigured});
 
-    if(kind==="course"&&item.category==="Test Series"&&item.extra.question_bank)return <Localized>{<section className="wrap section mock-test-detail"><Link className="mock-back" href="/test-series/">← Mock Tests</Link><p className="eyebrow">{String(item.extra.exam||"APPSC")} · {String(item.extra.language||"English")}</p><h1>{item.title}</h1><div className="mock-detail-layout"><div className="mock-detail-main"><p className="mock-detail-summary">{item.summary}</p>{item.body&&item.body!==item.summary?<section className="prose"><h2>About this mock test</h2>{item.body.split(/\n\s*\n/).filter(Boolean).map((paragraph,index)=><p key={index}>{paragraph}</p>)}</section>:null}{["syllabus","inclusions"].map(key=>item.extra[key]?<section className="prose" key={key}><h2>{key==="syllabus"?"Topics covered":"What’s included"}</h2><p className="preserve">{String(item.extra[key])}</p></section>:null)}</div><aside className="mock-detail-aside">{typeof item.extra.source_material_slug==="string"?<div className="mock-detail-cover"><MaterialCover eager slug={item.extra.source_material_slug} title={item.title}/></div>:null}<Suspense fallback={<p role="status">Checking your access…</p>}><PersonalMockActions item={item}/></Suspense></aside></div></section>}</Localized>;
+    if(kind==="course"&&item.category==="Test Series"&&item.extra.question_bank)return <Localized>{<section className="wrap section mock-test-detail"><Link className="mock-back" href="/test-series/">← Mock Tests</Link><p className="eyebrow">{String(item.extra.exam||"APPSC")} · {String(item.extra.language||"English")}</p><h1>{item.title}</h1><div className="mock-detail-layout"><div className="mock-detail-main"><p className="mock-detail-summary">{item.summary}</p><MockFacts item={item}/>{item.body&&item.body!==item.summary?<section className="prose"><h2>About this mock test</h2>{item.body.split(/\n\s*\n/).filter(Boolean).map((paragraph,index)=><p key={index}>{paragraph}</p>)}</section>:null}{["syllabus","inclusions"].map(key=>item.extra[key]?<section className="prose" key={key}><h2>{key==="syllabus"?"Topics covered":"What’s included"}</h2><p className="preserve">{String(item.extra[key])}</p></section>:null)}</div><aside className="mock-detail-aside">{typeof item.extra.source_material_slug==="string"?<div className="mock-detail-cover"><MaterialCover eager slug={item.extra.source_material_slug} title={item.title}/></div>:null}<Suspense fallback={<p role="status">Checking your access…</p>}><PersonalMockActions item={item}/></Suspense></aside></div></section>}</Localized>;
     const viewer=await identity();
     const wished=viewer?Boolean((await execute({sql:"SELECT 1 FROM saved WHERE clerk_id=? AND content_id=?",args:[viewer,item.id]})).rows.length):false;
     if(kind==="resource"&&requiresPurchase(item.extra)){

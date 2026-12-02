@@ -1,9 +1,10 @@
 import {content,execute,type Content} from "./db";
 import type {ProductKind} from "./course-pricing";
-import {COURSES_ENABLED} from "./features";
+import {COURSES_ENABLED,MATERIALS_ENABLED} from "./features";
 export async function checkoutProduct(kind:ProductKind,slug:string){
  const item=await content(kind,slug);if(!item)return undefined;
  if(!COURSES_ENABLED&&kind==="course"&&item.category!=="Test Series")return undefined;
+ if(!MATERIALS_ENABLED&&kind==="resource")return undefined;
  if(kind==="course"&&item.extra.pricing_model==="bundle")return (await bundleAvailability([item]))[0];
  return item;
 }

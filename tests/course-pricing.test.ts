@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {bundleComparison,checkoutHref} from "../lib/course-pricing";
 import {checkoutReady} from "../lib/payment-policy";
-import {COURSES_ENABLED} from "../lib/features";
+import {COURSES_ENABLED,MATERIALS_ENABLED} from "../lib/features";
 process.env.DATABASE_URL="file::memory:";
 const {execute,content,closeDatabase}=await import("../lib/db");
 const {materialAccess,ownsProduct}=await import("../lib/material-access");
@@ -38,14 +38,14 @@ test("a material purchase unlocks one PDF; bundle ownership unlocks its included
  assert.equal((await materialAccess("stranger",first)).allowed,false);
  assert.equal((await materialAccess(null,first)).allowed,false);
  assert.equal((await materialAccess(null,(await content("resource","free-notes"))!)).allowed,true);
- assert.equal((await checkoutProduct("resource","foundation"))?.id,101);
+ assert.equal((await checkoutProduct("resource","foundation"))?.id,MATERIALS_ENABLED?101:undefined);// study materials can be switched off
  if(COURSES_ENABLED){
   const bundle=(await checkoutProduct("course","foundation"))!;
   assert.equal(bundle.id,100);assert.equal(bundle.extra.bundle_material_count,3);
   assert.equal(checkoutReady(bundle,{configured:true,testMode:true}),true);
   assert.equal(checkoutReady((await checkoutProduct("course","empty-bundle"))!,{configured:true,testMode:true}),false);
  }else assert.equal(await checkoutProduct("course","foundation"),undefined);// courses are switched off, so bundles cannot be bought
- assert.equal(checkoutReady(first,{configured:true,testMode:true}),true);
+ assert.equal(checkoutReady(first,{configured:true,testMode:true}),MATERIALS_ENABLED);
  await fulfill("individual");assert.equal((await execute("SELECT fulfilled FROM payments WHERE id='individual'")).rows[0].fulfilled,1);
 });
 test("refunding a bundle preserves separate material purchases and revokes the other included files",async()=>{

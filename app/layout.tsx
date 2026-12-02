@@ -7,13 +7,14 @@ import { Footer } from "@/components/footer";
 import { AccountState } from "@/components/account-state";
 import { SiteLanguage } from "@/components/site-language";
 import "./globals.css";
+import "./polish.css";
 import localFont from "next/font/local";
 const manrope=localFont({src:"./fonts/manrope-latin-variable.woff2",weight:"200 800",display:"swap",variable:"--font-manrope"});
 const editorial=localFont({src:"./fonts/instrument-serif-italic.woff2",weight:"400",style:"italic",display:"swap",variable:"--font-editorial",preload:false});
 
 export const metadata: Metadata = {
   title: { default: "UPSC RADIO", template: "%s | UPSC RADIO" },
-  description: "UPSC courses, mock tests, study materials and the UPSC RADIO Telugu podcast.",
+  description: "UPSC, APPSC and TSPSC mock tests, previous year papers and the UPSC RADIO Telugu podcast.",
   ...(process.env.SITE_URL ? { metadataBase: new URL(process.env.SITE_URL) } : {}),
 };
 

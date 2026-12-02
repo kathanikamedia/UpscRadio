@@ -34,3 +34,4 @@
 .mock-pending-drafts form,.staff-card-actions form{margin:0}
 .table-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.table-actions form{display:inline-flex;margin:0}
 .coupon-table td,.coupon-table th{vertical-align:middle}
+.staff-overview-cards{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}

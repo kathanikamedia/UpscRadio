@@ -1,10 +1,18 @@
 import type { NextConfig } from "next";
+import { COURSES_ENABLED, MATERIALS_ENABLED } from "./lib/features";
 const config: NextConfig = {
   devIndicators: false,
   trailingSlash: true,
   poweredByHeader: false,
   serverExternalPackages:["unpdf"],
   images: { remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }] },
+  // Switched-off sections send visitors (and search engines) straight to Mock tests.
+  async redirects() {
+    return [
+      ...(MATERIALS_ENABLED?[]:["/resources","/resources/:path*","/books","/books/:path*","/staff/materials"].map(source=>({source,destination:source.startsWith("/staff")?"/staff/":"/test-series/",permanent:false}))),
+      ...(COURSES_ENABLED?[]:["/courses","/courses/:path*"].map(source=>({source,destination:"/test-series/",permanent:false}))),
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
