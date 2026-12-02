@@ -1,3 +1,4 @@
+import { HomeBlog } from "@/components/home-blog";
 
 import {Localized} from "@/components/localized";
 import { Suspense } from "react";
@@ -33,6 +34,7 @@ export default function Home() {
     <Suspense fallback={<CommunityStats initial={reportedCommunity}/>}><HomeCommunity/></Suspense>
 
     </section>
+    <Suspense fallback={null}><HomeBlog /></Suspense>
     <HomeWatch />
     <div className="wrap learning-section-heading"><div><p className="eyebrow">YOUR PREPARATION, CONNECTED</p><h2>Less searching. More learning.</h2></div><p>The essentials for your next step,<br/>together in one place.</p></div>
     <div className="wrap home-feature-grid">
