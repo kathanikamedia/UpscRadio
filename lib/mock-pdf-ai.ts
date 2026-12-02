@@ -1,7 +1,7 @@
 // Reads scanned question papers (no text layer) with Claude, the same way the Group 1 PYQ papers were prepared.
 // Each call reads one range of question numbers so a request stays well inside the function time limit.
 // The PDF block is prompt-cached, so the later ranges of the same paper cost about a tenth of the first.
-import Anthropic from "@anthropic-ai/sdk";
+
 import {z} from "zod";
 import type {ExamQuestion} from "./exam-model";
 
@@ -31,6 +31,7 @@ export async function extractQuestionRange(pdf:Uint8Array,from:number,to:number,
  if(!aiExtractionConfigured())throw Error("Automatic reading of scanned PDFs is not set up. Add ANTHROPIC_API_KEY in Vercel, or type the questions in the draft.");
  if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<from||to-from>=50)throw Error("Invalid question range.");
  const languageRule=language==="Telugu"?"Transcribe the Telugu text.":"If a question is printed in both English and Telugu, transcribe the English version only.";
+ const {default:Anthropic}=await import("@anthropic-ai/sdk");
  const client=new Anthropic();
  const stream=client.beta.messages.stream({
   model:MODEL,max_tokens:64000,

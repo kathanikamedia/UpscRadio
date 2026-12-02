@@ -19,7 +19,7 @@ export function AuthControls({ configured }: { configured: boolean }) {
     </Show>
     <Show when="signed-in">
       <AdminLink/>
-      <Link className="account-pill is-primary" href="/student/" prefetch={true}><SiteText>My learning</SiteText></Link>
+      <Link className="account-pill is-primary" href="/student/"><SiteText>My learning</SiteText></Link>
       <UserButton appearance={{elements:{avatarBox:{width:"36px",height:"36px"}}}}/>
     </Show>
   </>}</Localized>;

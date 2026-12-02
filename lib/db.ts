@@ -79,6 +79,18 @@ export async function content(kind: string, slug: string) {
   const row = result.rows[0];
   return row ? { ...row, extra: JSON.parse(String(row.extra)) } as unknown as Content : undefined;
 }
+// Lists need summaries. Return the full body only for the records open in the editor or preview.
+export async function staffInventory(kind:"course"|"resource", edit="", preview=""):Promise<Content[]> {
+  const selector=kind==="course"?"slug":"CAST(id AS TEXT)";
+  const testsOnly=kind==="course"?" AND category='Test Series'":"";
+  const result=await execute({
+    sql:`SELECT id,kind,slug,title,summary,category,published,extra,
+      CASE WHEN ${selector} IN (?,?) THEN body ELSE '' END AS body
+      FROM content WHERE kind=?${testsOnly} ORDER BY id DESC`,
+    args:[edit,preview,kind],
+  });
+  return result.rows.map(row=>({...row,extra:JSON.parse(String(row.extra))}) as unknown as Content);
+}
 export async function catalogueListing(kind:string):Promise<Content[]>{
   const result=await execute({sql:"SELECT id,kind,slug,title,summary,category,published,extra FROM content WHERE kind=? AND published=1 AND NOT (kind='course' AND category!='Test Series' AND COALESCE(json_extract(extra,'$.demo'),0) IN (1,'true')) ORDER BY id DESC",args:[kind]});
   return result.rows.map(row=>({...row,body:"",extra:JSON.parse(String(row.extra))}) as unknown as Content);
