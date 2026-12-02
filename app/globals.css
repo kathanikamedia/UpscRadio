@@ -830,7 +830,8 @@ html[lang="te"] h1,html[lang="te"] h2,html[lang="te"] h3,html[lang="te"] .eyebro
   .staff-workspace .staff-card-actions :is(a,button) { min-height: 44px; }
 }
 
-.home-blog { padding-block:clamp(24px,4vw,52px); }
+.home-blog { box-sizing:border-box; width:100%; padding:clamp(24px,4vw,52px) clamp(16px,3vw,56px); }
+.home-blog .article-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
 .home-blog-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px; margin-bottom:18px; }
 .home-blog-heading h2 { margin:0; font-size:clamp(1.55rem,3vw,2.35rem); line-height:1.2; }
 .home-blog-heading a { display:inline-flex; align-items:center; gap:8px; min-height:44px; font-weight:700; }

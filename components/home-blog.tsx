@@ -8,7 +8,7 @@ export async function HomeBlog() {
   const articles = await listArticles({ limit: 3 });
   if (!articles.length) return null;
 
-  return <section className="wrap home-blog" aria-labelledby="home-blog-title">
+  return <section className="home-blog" aria-labelledby="home-blog-title">
     <header className="home-blog-heading">
       <h2 id="home-blog-title"><SiteText>Latest from the blog</SiteText></h2>
       <Link href="/blog/"><SiteText>View all articles</SiteText><ArrowRight size={17} aria-hidden="true"/></Link>
