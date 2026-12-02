@@ -20,6 +20,7 @@ import { HomeLanguageIntro } from "@/components/home-language-intro";
 export const dynamic = "force-dynamic";
 export default function Home() {
   return <Localized>{<div className="home-redesign">
+    <HomeResources />
     <section className="learning-hero" aria-labelledby="learning-hero-title">
       <div className="wrap">
         <HomeLanguageIntro/>
@@ -40,7 +41,6 @@ export default function Home() {
     <div className="wrap home-feature-grid">
       {[["Mock Test","Browse UPSC practice tests and registration availability.","/test-series/","Browse mock tests"],["Previous Year Papers","Official UPSC Prelims and Mains papers by year.","https://www.upsc.gov.in/examinations/previous-question-papers","Open UPSC archive"],["Blog","Subject-wise articles and current affairs for UPSC, APPSC and TSPSC.","/blog/","Read the blog"]].map(([title,text,href,label]) => <section className="card home-feature" id={title==="Previous Year Papers"?"previous-year-papers":undefined} key={title}><span className="feature-icon">{title==="Mock Test"?<ClipboardCheck/>:title==="Blog"?<Newspaper/>:<Files/>}</span><h2>{title}</h2>{title==="Previous Year Papers"?<Suspense fallback={<p className="feed-loading" role="status">Loading official papers…</p>}><HomePapers/></Suspense>:<p>{text}</p>}<Link className="button" href={href} target={href.startsWith("https://") ? "_blank" : undefined} rel={href.startsWith("https://") ? "noopener noreferrer" : undefined}>{label}{href.startsWith("https://")?" ↗":""}</Link></section>)}
     </div>
-    <HomeResources />
     <Suspense fallback={null}><HomeStories/></Suspense>
     <HomeDiscover />
     <div className="wrap home-conversion"><ConversionBanner title="You’ve put in the hours. Now test your progress." text="Take a mock test and see where you stand."/></div>

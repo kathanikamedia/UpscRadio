@@ -836,3 +836,24 @@ html[lang="te"] h1,html[lang="te"] h2,html[lang="te"] h3,html[lang="te"] .eyebro
 .home-blog-heading a { display:inline-flex; align-items:center; gap:8px; min-height:44px; font-weight:700; }
 .home-blog .article-card:first-child { background:#fbf4f8; border-color:#e7cddd; }
 @media(max-width:640px){.home-blog .article-grid{grid-template-columns:1fr}}
+
+.home-news-band {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px clamp(16px, 3vw, 56px);
+  border-bottom: 1px solid var(--line);
+  background: #fcf8fb;
+}
+.home-news-band h2 { margin: 0 0 12px; font-size: 1.25rem; }
+.home-news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 20px;
+}
+.home-news-grid .news-entry { padding: 8px 0; }
+.home-news-grid .news-entry h3 { margin: 0 0 4px; }
+.home-news-grid > :is(small, .news-all, .feed-loading) { grid-column: 1 / -1; }
+.home-news-grid .news-all { justify-self: start; margin: 0; }
+@media (max-width: 720px) {
+  .home-news-grid { grid-template-columns: minmax(0, 1fr); }
+}
