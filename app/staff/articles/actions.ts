@@ -37,3 +37,11 @@ export async function togglePublished(data:FormData){
  await execute({sql:"INSERT INTO audit(actor,action) VALUES (?,?)",args:[staff.id,`Toggled article ${id}`]});
  revalidatePath("/staff/articles");revalidatePath("/blog");
 }
+
+export async function deleteArticle(data:FormData){
+ const staff=await requireStaff(),id=Number(data.get("id")||0);if(!id)return;
+ const row=(await execute({sql:"SELECT slug FROM content WHERE id=? AND kind=?",args:[id,ARTICLE_KIND]})).rows[0];if(!row)return;
+ await execute({sql:"DELETE FROM content WHERE id=? AND kind=?",args:[id,ARTICLE_KIND]});
+ await execute({sql:"INSERT INTO audit(actor,action) VALUES (?,?)",args:[staff.id,`Deleted article ${String(row.slug)}`]});
+ revalidatePath("/staff/articles");revalidatePath("/blog");revalidatePath(`/blog/${String(row.slug)}/`);
+}

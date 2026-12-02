@@ -41,7 +41,7 @@ export default function Home() {
     <HomeResources />
     <Suspense fallback={null}><HomeStories/></Suspense>
     <HomeDiscover />
-    <div className="wrap home-conversion"><ConversionBanner title="You’ve put in the hours. Now test your progress." text="Explore mock tests or find a course for your next step."/></div>
+    <div className="wrap home-conversion"><ConversionBanner title="You’ve put in the hours. Now test your progress." text="Take a mock test or pick up a study material for your next step."/></div>
     <section className="wrap social-section" aria-labelledby="social-title">
       <div><p className="eyebrow">UPSC RADIO PODCAST</p><h2 id="social-title">Follow the conversation.</h2></div>
       <div className="social-links">

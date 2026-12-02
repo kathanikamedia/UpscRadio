@@ -16,3 +16,9 @@
 .mock-link{background:none;border:0;color:var(--radio-purple);font-weight:650;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-decoration:none;padding:0}
 @media (max-width:640px){.mock-upload-form{padding:20px 16px}.mock-upload-form .mock-form-grid{grid-template-columns:1fr}}
 .mock-upload-form label.mock-check{display:grid!important;grid-template-columns:auto 1fr;justify-content:start;text-align:left;gap:10px;margin:14px 0}.mock-check>span{text-align:left}
+/* Card actions shared by Mock tests and Study materials: Edit / View on the left, Delete in red. */
+.staff-card-actions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid #f0e8ee;padding-top:12px;margin-top:14px}.staff-card-actions a{font-size:.72rem;font-weight:700;text-decoration:none}
+.staff-notice{border:1px solid #b9d9c3;background:#f1faf4;color:#1e5b34;border-radius:10px;padding:12px 15px;font-size:.78rem;margin:18px 0}
+.mock-pending-drafts .draft-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #f0dfc4;padding:6px 0}.mock-pending-drafts .draft-row:first-of-type{border-top:0}.mock-pending-drafts .draft-row a{padding:6px 0}
+.staff-content-card small{font-size:.7rem;color:var(--muted);line-height:1.6}
+.staff-content-card>.status-live,.staff-content-card>.status-draft{align-self:flex-start}.staff-card-actions form{display:inline-flex!important;align-items:center}

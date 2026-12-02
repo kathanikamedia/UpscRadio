@@ -1,5 +1,7 @@
 "use server";
 import {revalidatePath,revalidateTag} from "next/cache";
+import {redirect} from "next/navigation";
+import {removeContent} from "@/lib/staff-delete";
 import {z} from "zod";
 import {requireAdmin} from "@/lib/auth";
 import {execute} from "@/lib/db";
@@ -18,4 +20,24 @@ export async function saveMockSettings(_state:string,data:FormData){
  await execute({sql:"INSERT INTO audit(actor,action) VALUES (?,?)",args:[admin.id,`Updated mock test settings ${v.slug}`]});
  revalidateTag(PUBLIC_CATALOGUE_TAG,"max");for(const path of ["/test-series/",`/test-series/${v.slug}/`,"/staff/mock-tests/","/"])revalidatePath(path);
  return "Test settings saved.";
+}
+// Delete a test. A test someone bought or attempted is archived (hidden, but their results and access stay).
+export async function deleteMock(data:FormData){
+ const admin=await requireAdmin();const id=Number(data.get("id"));
+ const row=(await execute({sql:"SELECT slug FROM content WHERE id=? AND kind='course' AND category='Test Series'",args:[id]})).rows[0];
+ if(!row||String(row.slug)===FREE_MOCK_SLUG)return;
+ const result=await removeContent(admin.id,"course",id);
+ revalidateTag(PUBLIC_CATALOGUE_TAG,"max");for(const path of ["/test-series/",`/test-series/${String(row.slug)}/`,"/staff/mock-tests/","/staff/","/"])revalidatePath(path);
+ redirect(`/staff/mock-tests/?removed=${result}`);
+}
+// Throw away an upload that was never published. A test that was only created for this upload goes with it.
+export async function discardMockDraft(data:FormData){
+ const admin=await requireAdmin();const book=String(data.get("book")||"");
+ const paper=(await execute({sql:"SELECT content_id FROM mock_papers WHERE book=? AND status='draft'",args:[book]})).rows[0];if(!paper)redirect("/staff/mock-tests/");
+ const id=Number(paper.content_id);
+ await execute({sql:"DELETE FROM mock_papers WHERE book=? AND status='draft'",args:[book]});
+ await execute({sql:"INSERT INTO audit(actor,action) VALUES (?,?)",args:[admin.id,`Discarded mock upload draft ${book}`]});
+ const content=(await execute({sql:"SELECT published,extra,(SELECT COUNT(*) FROM mock_papers WHERE content_id=content.id) AS papers FROM content WHERE id=?",args:[id]})).rows[0];
+ if(content&&!Number(content.published)&&!Number(content.papers)&&!JSON.parse(String(content.extra||"{}")).question_bank)await removeContent(admin.id,"course",id);
+ revalidatePath("/staff/mock-tests/");redirect("/staff/mock-tests/?removed=discarded");
 }

@@ -76,6 +76,10 @@ export async function listArticles({category,subject,published=true,limit=60}:{c
  const result=await execute({sql:`SELECT id,kind,slug,title,summary,'' AS body,category,published,extra FROM content WHERE ${where.join(" AND ")} ORDER BY ${sortKey} LIMIT ?`,args});
  return result.rows.map(value=>row(value as unknown as Record<string,unknown>));
 }
+export async function getArticleById(id:number){
+ const result=await execute({sql:"SELECT * FROM content WHERE kind=? AND id=? LIMIT 1",args:[ARTICLE_KIND,id]});
+ return result.rows[0]?row(result.rows[0] as unknown as Record<string,unknown>):undefined;
+}
 export async function getArticle(slug:string,published=true){
  const result=await execute({sql:"SELECT * FROM content WHERE kind=? AND slug=?"+(published?" AND published=1":"")+" LIMIT 1",args:[ARTICLE_KIND,slug]});
  return result.rows[0]?row(result.rows[0] as unknown as Record<string,unknown>):undefined;

@@ -7,9 +7,12 @@ import { LearningActivity } from "@/components/learning-activity";
 import { FREE_COURSE_TITLE, FREE_COURSE_URL, FREE_LEARNING_URL, starterLessons } from "@/lib/free-course";
 import { ActionForm } from "@/components/action-form";
 import { finishLesson, joinStarter } from "./actions";
+import {redirect} from "next/navigation";
+import {COURSES_ENABLED} from "@/lib/features";
 export const dynamic="force-dynamic";
 export const metadata={title:"Learn · UPSC Preparation Starter",robots:{index:false,follow:false}};
 export default async function StarterLearning({searchParams}:{searchParams:Promise<{lesson?:string}>}){
+ if(!COURSES_ENABLED)redirect("/student/");
   const user=await requireUser(FREE_LEARNING_URL);
   const [progress,events]=await Promise.all([starterProgress(user),starterActivity(user)]);
   if(!progress.enrolled)return <Localized>{<section className="card"><p className="eyebrow">FREE COURSE</p><h1>{FREE_COURSE_TITLE}</h1><p>Three short lessons to turn your ambition into a practical starting plan.</p><ActionForm action={joinStarter} label="Start free course"><></></ActionForm><Link href={FREE_COURSE_URL}>View course details ↗</Link></section>}</Localized>;

@@ -6,9 +6,12 @@ import { publishedCatalogue } from "@/lib/public-catalogue";
 import { starterProgress } from "@/lib/course-progress";
 import { FREE_COURSE_TITLE, FREE_COURSE_URL, FREE_LEARNING_URL, starterLessons } from "@/lib/free-course";
 import { CourseLibrary, type LibraryCourse } from "@/components/course-library";
+import {redirect} from "next/navigation";
+import {COURSES_ENABLED} from "@/lib/features";
 export const dynamic="force-dynamic";
 export const metadata={title:"Courses · Learn with UPSC Radio"};
 export default async function Courses(){
+ if(!COURSES_ENABLED)redirect("/test-series/");
  const [user,catalogue]=await Promise.all([identity(),publishedCatalogue("course")]);
  const [starter,wishlist]=await Promise.all([user?starterProgress(user):null,user?execute({sql:"SELECT content_id FROM saved WHERE clerk_id=?",args:[user]}):null]);
  const saved=new Set(wishlist?.rows.map(row=>Number(row.content_id))||[]);

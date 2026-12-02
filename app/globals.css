@@ -734,3 +734,38 @@ html[lang="te"] h1,html[lang="te"] h2,html[lang="te"] h3,html[lang="te"] .eyebro
 .article-table td small{display:block;color:#8a7081;font-size:.7rem}.article-table-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.article-table-actions form{margin:0}
 @media(max-width:900px){.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.article-editor-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.article-grid,.article-editor-fields{grid-template-columns:1fr}.article-cta{grid-template-columns:1fr;text-align:left;padding:20px}.article-cta .button{justify-content:center;text-align:center}.blog-tabs{flex-wrap:nowrap;overflow-x:auto}.blog-tabs a{flex:0 0 auto;font-size:.82rem;padding:8px 12px}.article-table thead{display:none}.article-table tr{display:grid;padding:10px 0;border-bottom:1px solid #eee}.article-table td{border:0;padding:2px 0}}
+.staff-delete{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:0;font:inherit;font-size:.72rem;font-weight:700;color:#b42318;cursor:pointer}.staff-delete:hover{text-decoration:underline}.coupon-table form{display:inline}
+.staff-workspace fieldset.article-editor-fields{min-width:0;margin:0 0 16px;padding:clamp(14px,2vw,24px);background:white;border:1px solid var(--line);border-radius:14px}
+.staff-workspace fieldset.article-editor-fields legend{padding:0 8px;font-weight:700}
+.staff-workspace :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea):focus-visible{outline:2px solid var(--radio-purple);outline-offset:2px}
+.staff-workspace form :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea){max-width:100%;border-radius:8px}
+
+/* Keep each staff section inside the same desktop frame. */
+@media (min-width:901px){
+  .staff-shell{
+    --staff-rail-width:220px;
+    grid-template-columns:var(--staff-rail-width) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);
+    height:calc(100dvh - 64px);
+    min-height:0;
+  }
+  .staff-shell > .staff-navigation{
+    box-sizing:border-box;
+    width:var(--staff-rail-width);
+    height:100%;
+    min-height:0;
+    overflow-y:auto;
+    scrollbar-gutter:stable;
+  }
+  .staff-navigation nav{grid-auto-rows:42px;align-content:start}
+  .staff-navigation nav a{min-width:0}
+  .staff-shell > .staff-workspace{
+    min-height:0;
+    overflow:auto;
+    scrollbar-gutter:stable;
+  }
+}
+@media (max-width:900px){
+  .staff-shell{grid-template-columns:minmax(0,1fr)}
+  .staff-navigation nav{min-width:0}
+}

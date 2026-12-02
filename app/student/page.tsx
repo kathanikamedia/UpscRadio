@@ -27,7 +27,7 @@ export default async function Student(){
    <article><ClipboardCheck aria-hidden="true"/><strong>1</strong><span>Free introductory mock</span></article>
   </div>
   <section className="student-next"><div><span className="access-label free">Free mock test</span><h2>Find your starting point.</h2><p>Try 10 polity questions and make your next revision session more focused.</p></div><Link className="button" href="/student/free-test/">Open free mock <ArrowRight size={16} aria-hidden="true"/></Link></section>
-  <section className="dashboard-section"><div className="section-head"><h2>Your learning library</h2><Link href="/courses/">Explore courses ↗</Link></div><Suspense fallback={<p className="learning-pending" role="status">Loading your programmes…</p>}><LearningCourses userId={id}/></Suspense></section>
+  <section className="dashboard-section"><div className="section-head"><h2>Your learning library</h2><Link href="/test-series/">Explore mock tests ↗</Link></div><Suspense fallback={<p className="learning-pending" role="status">Loading your programmes…</p>}><LearningCourses userId={id}/></Suspense></section>
   <Suspense fallback={<p role="status">Loading exam attempts…</p>}><StudentExams userId={id} limit={3} preview/></Suspense>
   <Suspense fallback={null}><PurchasedMaterials userId={id}/></Suspense>
   <Suspense fallback={<p role="status">Loading payment history…</p>}><PaymentHistory userId={id} limit={3} preview/></Suspense>

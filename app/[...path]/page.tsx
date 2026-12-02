@@ -7,7 +7,7 @@ import Link from "next/link";
 import { MaterialCover } from "@/components/material-cover";
 import { WishlistButton } from "@/components/wishlist-button";
 import { identity } from "@/lib/auth";
-import { execute } from "@/lib/db";
+import { execute,type Content } from "@/lib/db";
 import { notFound } from "next/navigation";
 import { contents } from "@/lib/db";
 import {Suspense} from "react";
@@ -23,6 +23,7 @@ import {checkoutReady,paymentMode} from "@/lib/payment-policy";
 import {paymentsConfigured} from "@/lib/payments";
 import {moodleConfigured} from "@/lib/moodle";
 import { requiresPurchase } from "@/lib/study-material-drafts";
+import {COURSES_ENABLED} from "@/lib/features";
 export const dynamic="force-dynamic";
 type Props={params:Promise<{path?:string[]}>;searchParams:Promise<Record<string,string|string[]|undefined>>};
 export async function generateMetadata({params}:Props) { const {path=[]}=await params;return {title:path[1]?.replaceAll("-"," ") || ({"courses":"Courses","test-series":"Mock Test","resources":"Study Materials","books":"Books"}[path[0]]||"UPSC RADIO")}; }
@@ -47,13 +48,15 @@ export default async function PublicPage({params,searchParams}:Props) {
   }
   if(!kind || path.length>2) notFound();
   if(path[1]) {
-    const [item,viewer]=await Promise.all([publishedContent(kind,path[1]),identity()]);if(!item) notFound();
+    const item=await publishedContent(kind,path[1]);if(!item) notFound();
+    if(!COURSES_ENABLED&&kind==="course"&&item.category!=="Test Series") notFound();
     const price=Number(item.extra.price_paise || 0);
     const test=paymentMode()==="test";
     const canBuy=checkoutReady(item,{configured:paymentsConfigured,testMode:test,moodle:moodleConfigured});
 
+    if(kind==="course"&&item.category==="Test Series"&&item.extra.question_bank)return <Localized>{<section className="wrap section mock-test-detail"><Link className="mock-back" href="/test-series/">← Mock Tests</Link><p className="eyebrow">{String(item.extra.exam||"APPSC")} · {String(item.extra.language||"English")}</p><h1>{item.title}</h1><div className="mock-detail-layout"><div className="mock-detail-main"><p className="mock-detail-summary">{item.summary}</p>{item.body&&item.body!==item.summary?<section className="prose"><h2>About this mock test</h2>{item.body.split(/\n\s*\n/).filter(Boolean).map((paragraph,index)=><p key={index}>{paragraph}</p>)}</section>:null}{["syllabus","inclusions"].map(key=>item.extra[key]?<section className="prose" key={key}><h2>{key==="syllabus"?"Topics covered":"What’s included"}</h2><p className="preserve">{String(item.extra[key])}</p></section>:null)}</div><aside className="mock-detail-aside">{typeof item.extra.source_material_slug==="string"?<div className="mock-detail-cover"><MaterialCover eager slug={item.extra.source_material_slug} title={item.title}/></div>:null}<Suspense fallback={<p role="status">Checking your access…</p>}><PersonalMockActions item={item}/></Suspense></aside></div></section>}</Localized>;
+    const viewer=await identity();
     const wished=viewer?Boolean((await execute({sql:"SELECT 1 FROM saved WHERE clerk_id=? AND content_id=?",args:[viewer,item.id]})).rows.length):false;
-    if(kind==="course"&&item.category==="Test Series"&&item.extra.question_bank)return <Localized>{<section className="wrap section mock-test-detail"><Link className="mock-back" href="/test-series/">← Mock Tests</Link><p className="eyebrow">{String(item.extra.exam||"APPSC")} · {String(item.extra.language||"English")}</p><h1>{item.title}</h1><div className="mock-detail-layout"><div className="mock-detail-main"><p className="mock-detail-summary">{item.summary}</p>{item.body&&item.body!==item.summary?<section className="prose"><h2>About this mock test</h2>{item.body.split(/\n\s*\n/).filter(Boolean).map((paragraph,index)=><p key={index}>{paragraph}</p>)}</section>:null}{["syllabus","inclusions"].map(key=>item.extra[key]?<section className="prose" key={key}><h2>{key==="syllabus"?"Topics covered":"What’s included"}</h2><p className="preserve">{String(item.extra[key])}</p></section>:null)}</div><aside className="mock-detail-aside">{typeof item.extra.source_material_slug==="string"?<div className="mock-detail-cover"><MaterialCover eager slug={item.extra.source_material_slug} title={item.title}/></div>:null}<Suspense fallback={<p role="status">Checking your access…</p>}><MockAccessCard item={item} viewer={viewer} wished={wished}/></Suspense></aside></div></section>}</Localized>;
     if(kind==="resource"&&requiresPurchase(item.extra)){
       let downloadable=(await materialAccess(viewer,item)).allowed;
       if(!downloadable&&viewer&&typeof item.extra.mock_slug==="string"){
@@ -85,4 +88,10 @@ export default async function PublicPage({params,searchParams}:Props) {
   return <Localized>{<><div className="page-head"><div className="wrap"><h1>{title}</h1></div></div><section className="wrap section"><form className="filters filter-panel"><label>Search<input name="q" defaultValue={q}/></label><label>Category<select name="category" defaultValue={category}><option value="">All categories</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label><label>Sort<select name="sort" defaultValue={String(query.sort||"")}><option value="">Newest</option><option value="title">Title A–Z</option></select></label><button className="button">Apply filters</button></form>{root==="courses"&&!q&&!category&&page===1?<div className="grid starter-feature"><FreeCourseCard/></div>:null}<div className="catalogue-summary"><p>{items.length} catalogue results</p><Link href={"/"+root}>Clear filters</Link></div><div className="grid">{items.length?items.slice((page-1)*9,page*9).map(item=><article className="card catalogue-card" key={item.id}><p className="eyebrow">{item.category}</p><h2><Link href={"/"+(kind==="course"?"courses":"resources")+"/"+item.slug}>{item.title}</Link></h2>{item.extra.demo?<span className="demo-label">Demo course</span>:null}<p>{item.summary}</p>{kind==="course"?<div className="catalogue-cart"><AddToCart slug={item.slug}/></div>:null}<div className="catalogue-card-actions"><WishlistButton id={item.id} added={saved.has(item.id)}/><Link className="catalogue-details" href={"/"+(kind==="course"?"courses":"resources")+"/"+item.slug}>View details <span aria-hidden="true">↗</span></Link></div></article>):<article className="card"><p>{q||category?"No entries match your filters.":"Details will appear here when published."}</p><Link href="/admissions/">Ask admissions about availability</Link></article>}</div>
     {pages>1?<nav className="pagination" aria-label="Pagination">{Array.from({length:pages},(_,n)=><Link key={n} href={"?"+new URLSearchParams({q,category,page:String(n+1),sort:String(query.sort||"")})} aria-current={page===n+1?"page":undefined}>{n+1}</Link>)}</nav>:null}
   </section></>}</Localized>;
+}
+
+async function PersonalMockActions({item}:{item:Content}){
+ const viewer=await identity();
+    const wished=viewer?Boolean((await execute({sql:"SELECT 1 FROM saved WHERE clerk_id=? AND content_id=?",args:[viewer,item.id]})).rows.length):false;
+ return <MockAccessCard item={item} viewer={viewer} wished={wished}/>;
 }

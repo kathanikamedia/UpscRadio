@@ -19,7 +19,6 @@ const groups=[
  ]},
  {label:"Explore",items:[
   {href:"/test-series/",label:"All mock tests",Icon:ListChecks},
-  {href:"/courses/",label:"Find a course",Icon:LibraryBig},
  ]},
 ];
 export function StudentSidebar(){

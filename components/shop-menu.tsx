@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useRef, useEffect } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 const groups=[
- {title:"TSPSC",links:[["Study Materials","/resources/?exam=TSPSC"],["Courses","/courses/?q=TSPSC"],["Mock tests","/test-series/?exam=TSPSC"]]},
- {title:"APPSC",links:[["Study Materials","/resources/?exam=APPSC"],["Courses","/courses/?q=APPSC"],["Mock tests","/test-series/?exam=APPSC"]]},
+ {title:"TSPSC",links:[["Study Materials","/resources/?exam=TSPSC"],["Mock tests","/test-series/?exam=TSPSC"]]},
+ {title:"APPSC",links:[["Study Materials","/resources/?exam=APPSC"],["Mock tests","/test-series/?exam=APPSC"]]},
  {title:"Current Affairs",links:[["All current affairs","/resources/?q=current+affairs"],["Daily","/resources/?q=daily+current+affairs"],["Weekly","/resources/?q=weekly+current+affairs"],["Monthly","/resources/?q=monthly+current+affairs"]]},
  {title:"Other Study Materials",links:[["All study materials","/resources/"],["Books","/books/"],["Previous Year Papers","https://www.upsc.gov.in/examinations/previous-question-papers"]]},
 ];

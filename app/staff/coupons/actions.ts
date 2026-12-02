@@ -23,3 +23,12 @@ export async function toggleCoupon(data:FormData){
  await execute({sql:"INSERT INTO audit(actor,action) VALUES (?,?)",args:[admin.id,`Toggled coupon ${code}`]});
  revalidatePath("/staff/coupons");
 }
+// Delete a coupon. One that has already been used at checkout is paused instead, so past orders still show their code.
+export async function deleteCoupon(data:FormData){
+ const admin=await requireAdmin(),code=normaliseCode(data.get("code"));if(!code)return;
+ const used=(await execute({sql:"SELECT EXISTS(SELECT 1 FROM coupon_redemptions WHERE code=?) OR EXISTS(SELECT 1 FROM coupons WHERE code=? AND used>0) AS used",args:[code,code]})).rows[0];
+ if(Number(used?.used))await execute({sql:"UPDATE coupons SET active=0 WHERE code=?",args:[code]});
+ else await execute({sql:"DELETE FROM coupons WHERE code=?",args:[code]});
+ await execute({sql:"INSERT INTO audit(actor,action) VALUES (?,?)",args:[admin.id,`${Number(used?.used)?"Paused (already used)":"Deleted"} coupon ${code}`]});
+ revalidatePath("/staff/coupons");
+}
